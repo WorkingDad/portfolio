@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { 
   INTRO_DATA, 
   SAMPLES_DATA, 
@@ -18,7 +18,6 @@ import {
   Linkedin, 
   Download, 
   ChevronDown, 
-  ChevronRight,
   CheckCircle2, 
   ExternalLink,
   Send,
@@ -29,47 +28,11 @@ import {
   Laptop,
   Image,
   Layers,
-  Settings,
-  Home,
-  Play,
-  Briefcase,
-  Menu,
-  X
+  Settings
 } from 'lucide-react';
-
-const SECTIONS = [
-  { id: 'home', name: 'Home', icon: Home },
-  { id: 'samples', name: 'Samples', icon: Play },
-  { id: 'skills', name: 'Skills', icon: Wrench },
-  { id: 'experience', name: 'Experience', icon: Briefcase },
-  { id: 'contact', name: 'Contact', icon: Mail },
-];
 
 export default function App() {
   const [activeSample, setActiveSample] = useState<SampleItem | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
-
-  // Active section scroll spy
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 140;
-      for (let i = SECTIONS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(SECTIONS[i].id);
-        if (el) {
-          const top = el.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(SECTIONS[i].id);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
   
   // Accordion state for Work History (top open by default for immediate preview)
   const [openWorkIds, setOpenWorkIds] = useState<Record<string, boolean>>({
@@ -168,7 +131,7 @@ export default function App() {
         Skip to main content
       </a>
 
-      {/* Top Header (Single sticky navigation bar optimized for Safari on iOS) */}
+      {/* Top Header with Single Unified Table of Contents Navigation */}
       <header className="sticky top-0 z-40 bg-white/98 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3 sm:gap-6">
           {/* Zone 1: Brand Wordmark */}
@@ -183,22 +146,7 @@ export default function App() {
             </div>
           </a>
 
-          {/* Zone 2: Nav Links (Desktop) */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-            {SECTIONS.map((sec) => (
-              <a
-                key={sec.id}
-                href={`#${sec.id}`}
-                className={`transition-colors whitespace-nowrap shrink-0 ${
-                  activeSection === sec.id ? 'text-[#0B1D45] font-bold' : 'hover:text-slate-900'
-                }`}
-              >
-                {sec.name}
-              </a>
-            ))}
-          </nav>
-
-          {/* Zone 3: Primary Action CTA & Mobile Hamburger */}
+          {/* Zone 2: Primary Action CTA */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <a
               href="#contact"
@@ -206,90 +154,20 @@ export default function App() {
             >
               Get in Touch
             </a>
-
-            {/* Mobile Hamburger Menu Toggle Button */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(prev => !prev)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-primary-menu"
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
-            >
-              {mobileMenuOpen ? (
-                <X className="w-5 h-5 text-slate-900" />
-              ) : (
-                <Menu className="w-5 h-5 text-slate-800" />
-              )}
-            </button>
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu: Clean list of 5 main sections */}
-        {mobileMenuOpen && (
-          <div
-            id="mobile-primary-menu"
-            role="region"
-            aria-label="Mobile Navigation Menu"
-            className="md:hidden border-t border-slate-200 bg-white/98 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 max-h-[calc(100dvh-64px)] overflow-y-auto"
-          >
-            <div className="px-4 py-3 space-y-1">
-              <div className="flex items-center justify-between pb-2 mb-1 border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                <span>Menu</span>
-                <span className="text-[10px] font-mono">5 Sections</span>
-              </div>
-
-              {SECTIONS.map((sec) => {
-                const isActive = activeSection === sec.id;
-                const IconComponent = sec.icon;
-                return (
-                  <a
-                    key={sec.id}
-                    href={`#${sec.id}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-3.5 py-3 rounded-xl transition-all ${
-                      isActive
-                        ? 'bg-sky-50 text-[#0B1D45] font-bold'
-                        : 'hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-medium'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                        isActive
-                          ? 'bg-[#0B1D45] text-white shadow-xs'
-                          : 'bg-slate-100 text-slate-600'
-                      }`}>
-                        <IconComponent className="w-4 h-4" />
-                      </div>
-                      <span className="text-sm font-semibold">{sec.name}</span>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      {isActive && (
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">
-                          Current
-                        </span>
-                      )}
-                      <ChevronRight className={`w-4 h-4 ${isActive ? 'text-sky-600' : 'text-slate-300'}`} />
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        {/* Single Table of Contents Navigation */}
+        <TableOfContentsNav 
+          onSelectSample={(sample) => setActiveSample(sample)}
+          onOpenWorkHistory={(workId) => setOpenWorkIds(prev => ({ ...prev, [workId]: true }))}
+          onExpandAllWork={() => {
+            const allOpen: Record<string, boolean> = {};
+            WORK_HISTORY_DATA.forEach(w => allOpen[w.id] = true);
+            setOpenWorkIds(allOpen);
+          }}
+        />
       </header>
-
-      {/* Sticky Table of Contents Quick Reference Dropdown Nav */}
-      <TableOfContentsNav 
-        onSelectSample={(sample) => setActiveSample(sample)}
-        onOpenWorkHistory={(workId) => setOpenWorkIds(prev => ({ ...prev, [workId]: true }))}
-        onExpandAllWork={() => {
-          const allOpen: Record<string, boolean> = {};
-          WORK_HISTORY_DATA.forEach(w => allOpen[w.id] = true);
-          setOpenWorkIds(allOpen);
-        }}
-      />
 
       {/* Main Content Area */}
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-hidden">

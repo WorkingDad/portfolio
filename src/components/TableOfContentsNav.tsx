@@ -97,13 +97,12 @@ export function TableOfContentsNav({
   return (
     <nav 
       ref={navRef}
-      aria-label="Table of Contents Quick Jump"
-      className="hidden md:block sticky z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs transition-all"
-      style={{ top: '72px' }}
+      aria-label="Table of Contents Navigation"
+      className="border-t border-slate-200/80 bg-slate-50/70 transition-all"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-11 sm:h-12 flex items-center justify-between gap-4">
-          {/* Left: Mobile Hamburger / Expandable Navigation Trigger */}
+          {/* Left: Mobile Hamburger / Desktop Table of Contents Trigger */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
@@ -114,7 +113,7 @@ export function TableOfContentsNav({
               className={`inline-flex items-center justify-center gap-2 p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
                 isOpen
                   ? 'bg-[#0B1D45] text-white border-[#0B1D45] shadow-xs'
-                  : 'bg-slate-100 hover:bg-slate-200/80 text-slate-800 border-slate-200'
+                  : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-200 shadow-2xs'
               }`}
             >
               {isOpen ? (
@@ -138,27 +137,6 @@ export function TableOfContentsNav({
               </span>
             </div>
           </div>
-
-          {/* Right: Quick Jump Semantic Page Anchors */}
-          <div className="hidden sm:flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1" role="navigation" aria-label="Page Sections">
-            {SECTIONS.map((sec) => {
-              const isActive = activeSection === sec.id;
-              return (
-                <a
-                  key={sec.id}
-                  href={`#${sec.id}`}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap transition-colors shrink-0 ${
-                    isActive
-                      ? 'bg-[#0B1D45] text-white shadow-2xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                  }`}
-                >
-                  {sec.name}
-                </a>
-              );
-            })}
-          </div>
         </div>
       </div>
 
@@ -168,9 +146,10 @@ export function TableOfContentsNav({
           id="toc-expanded-menu"
           role="region"
           aria-label="Navigation Sections Menu"
-          className="border-t border-slate-200 bg-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200"
+          className="border-t border-slate-200 bg-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 max-h-[calc(100dvh-112px)] overflow-y-auto"
         >
-          <div className="max-w-md mx-auto px-4 py-3 sm:py-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+            <div className="max-w-md">
             <div className="flex items-center justify-between pb-2.5 mb-1.5 border-b border-slate-100">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 Menu
@@ -185,7 +164,7 @@ export function TableOfContentsNav({
               </button>
             </div>
 
-            <nav aria-label="Main sections list" className="space-y-1">
+            <div className="space-y-1">
               {SECTIONS.map((sec) => {
                 const isActive = activeSection === sec.id;
                 const IconComponent = sec.icon;
@@ -226,7 +205,8 @@ export function TableOfContentsNav({
                   </a>
                 );
               })}
-            </nav>
+            </div>
+            </div>
           </div>
         </div>
       )}
