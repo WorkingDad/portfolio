@@ -62,8 +62,9 @@ export const INTRO_DATA: IntroData = {
   heading: "What I do",
   bannerImage: "./media/uploads/2026/02/25/banner-website_BvZ3W4G.png",
   paragraphs: [
-    "I start by viewing content through the learner’s eyes to identify 'newcomer' friction points and ask subject matter experts the right questions.",
-    "I then transform that complex data into engaging, professional solutions that simplify learning and directly support job performance. Hope you check out my samples!"
+    "I start by looking at content through the learner's eyes, identifying potential stumbling blocks and asking subject matter experts the right questions to uncover what learners really need to know.",
+    "I then transform complex content into engaging, professionally designed learning experiences that make information easier to understand, retain, and apply on the job.",
+    "Take a look at my work samples to see how I bring learning to life!"
   ]
 };
 

@@ -289,8 +289,8 @@ export default function App() {
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                 Samples
               </h2>
-              <p className="text-sm text-slate-500 max-w-xl">
-                Interactive learning experiences, animated Proof of Concept demonstrations, and MBA courseware. Click any card to launch the player.
+              <p className="text-sm text-slate-500 max-w-2xl">
+                Here is how I approach instructional design, how I transform complex information into effective learning, and how I use current tools and technologies to develop engaging learning experiences.
               </p>
             </div>
 
