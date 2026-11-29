@@ -281,20 +281,20 @@ export default function App() {
 
         {/* Section: Samples */}
         <section id="samples" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-32">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div className="space-y-1">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-8 mb-8">
+            <div className="space-y-1 flex-1 min-w-0">
               <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
                 Portfolio Gallery
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                 Samples
               </h2>
-              <p className="text-sm text-slate-500 max-w-2xl">
+              <p className="text-sm text-slate-500">
                 Here is how I approach instructional design, how I transform complex information into effective learning, and how I use current tools and technologies to develop engaging learning experiences.
               </p>
             </div>
 
-            <div className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-md self-start sm:self-auto">
+            <div className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-md self-start sm:self-auto shrink-0 whitespace-nowrap">
               {SAMPLES_DATA.length} Featured Modules & Media
             </div>
           </div>
