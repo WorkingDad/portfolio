@@ -41,11 +41,15 @@ export function SampleCard({ sample, onSelect }: SampleCardProps) {
           </div>
         )}
         
-        <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-white transition-all duration-200">
-            <Play className="w-5 h-5 ml-0.5 fill-current" />
+        {sample.embedUrl ? (
+          <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-sky-500 group-hover:text-white transition-all duration-200">
+              <Play className="w-5 h-5 ml-0.5 fill-current" />
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="absolute inset-0 bg-slate-950/15 group-hover:bg-slate-950/25 transition-colors" />
+        )}
 
         {/* Category Badge */}
         {sample.badge && (
@@ -78,7 +82,7 @@ export function SampleCard({ sample, onSelect }: SampleCardProps) {
         {/* Footer Action */}
         <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
           <span className="text-xs font-semibold text-sky-700 group-hover:text-sky-900 transition-colors">
-            View Project Details & Preview
+            {sample.embedUrl ? 'View Project Details & Preview' : 'Preview Coming Soon'}
           </span>
           <div className="text-sky-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
             <ArrowUpRight className="w-4 h-4" />

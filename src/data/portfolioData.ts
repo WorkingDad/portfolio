@@ -68,7 +68,7 @@ export const INTRO_DATA: IntroData = {
   ]
 };
 
-// 2. SAMPLES (All 7 authentic projects from tedfinger.us)
+// 2. SAMPLES (8 projects)
 export const SAMPLES_DATA: SampleItem[] = [
   {
     id: "pause-protect-report",
@@ -84,6 +84,19 @@ export const SAMPLES_DATA: SampleItem[] = [
     badge: "Interactive Module"
   },
   {
+    id: "devons-lab-order",
+    title: "Devon's Lab Order",
+    thumbnail: "./assets/aistudio/samantha-thumb_c0950b90.png",
+    teaser: "A scenario-based Storyline interaction where learners play a patient care coordinator resolving a lab order mismatch by verifying exact test codes, prep instructions, and routing details while communicating clearly with a frustrated patient.",
+    modalDescription: "A scenario-based Storyline interaction where learners play a patient care coordinator resolving a lab order mismatch by verifying exact test codes, prep instructions, and routing details while communicating clearly with a frustrated patient.",
+    embedUrl: "https://workingdad.github.io/portfolio-files/Devon%27s%20Lab%20Order/",
+    contentType: "iframe",
+    originalWidth: "min(95%,640px)",
+    originalHeight: "100%",
+    categoryTag: "Branching Scenario",
+    badge: "Branching Scenario"
+  },
+  {
     id: "converting-textbook-content-to-elearning",
     title: "Converting textbook content to eLearning",
     thumbnail: "./media/uploads/2022/11/15/sample_sat_thumbnail.png",
@@ -95,32 +108,6 @@ export const SAMPLES_DATA: SampleItem[] = [
     originalHeight: "100%",
     categoryTag: "eLearning POC",
     badge: "Animated Demo"
-  },
-  {
-    id: "business-uses-of-databases-part-1",
-    title: "Business Uses of Databases: Part 1",
-    thumbnail: "./media/uploads/2022/11/15/database1_thumb.png",
-    teaser: "I did this instructional video for an MBA course, Intro to Databases.",
-    modalDescription: "Business Uses of Databases: Part 1 — Published with permission from Unext.com.",
-    embedUrl: "https://player.vimeo.com/video/427581422",
-    contentType: "iframe",
-    originalWidth: "min(95%,640px)",
-    originalHeight: "100%",
-    categoryTag: "MBA Courseware",
-    badge: "Instructional Video"
-  },
-  {
-    id: "business-uses-of-databases-part-2",
-    title: "Business Uses of Databases: Part 2",
-    thumbnail: "./media/uploads/2022/11/15/database2_thumb.png",
-    teaser: "I did this instructional video for an MBA course, Intro to Databases.",
-    modalDescription: "Business Uses of Databases: Part 2 — Published with permission from Unext.com.",
-    embedUrl: "https://player.vimeo.com/video/428646018",
-    contentType: "iframe",
-    originalWidth: "min(95%,640px)",
-    originalHeight: "100%",
-    categoryTag: "MBA Courseware",
-    badge: "Instructional Video"
   },
   {
     id: "functions-of-money",
@@ -159,6 +146,32 @@ export const SAMPLES_DATA: SampleItem[] = [
     originalWidth: "min(95%,640px)",
     originalHeight: "100%",
     categoryTag: "Macroeconomics",
+    badge: "Instructional Video"
+  },
+  {
+    id: "business-uses-of-databases-part-1",
+    title: "Business Uses of Databases: Part 1",
+    thumbnail: "./media/uploads/2022/11/15/database1_thumb.png",
+    teaser: "I did this instructional video for an MBA course, Intro to Databases.",
+    modalDescription: "Business Uses of Databases: Part 1 — Published with permission from Unext.com.",
+    embedUrl: "https://player.vimeo.com/video/427581422",
+    contentType: "iframe",
+    originalWidth: "min(95%,640px)",
+    originalHeight: "100%",
+    categoryTag: "MBA Courseware",
+    badge: "Instructional Video"
+  },
+  {
+    id: "business-uses-of-databases-part-2",
+    title: "Business Uses of Databases: Part 2",
+    thumbnail: "./media/uploads/2022/11/15/database2_thumb.png",
+    teaser: "I did this instructional video for an MBA course, Intro to Databases.",
+    modalDescription: "Business Uses of Databases: Part 2 — Published with permission from Unext.com.",
+    embedUrl: "https://player.vimeo.com/video/428646018",
+    contentType: "iframe",
+    originalWidth: "min(95%,640px)",
+    originalHeight: "100%",
+    categoryTag: "MBA Courseware",
     badge: "Instructional Video"
   }
 ];

@@ -44,15 +44,17 @@ export function SampleModal({ sample, isOpen, onClose }: SampleModalProps) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <a
-              href={sample.embedUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-200/70 hover:bg-slate-200 transition-colors"
-            >
-              <span>Open in New Tab</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            {sample.embedUrl && (
+              <a
+                href={sample.embedUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-200/70 hover:bg-slate-200 transition-colors"
+              >
+                <span>Open in New Tab</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
             <button
               onClick={onClose}
               className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 rounded-lg transition-colors"
@@ -67,13 +69,33 @@ export function SampleModal({ sample, isOpen, onClose }: SampleModalProps) {
         <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
           {/* Full-Width 16:9 Aspect Ratio Embed Frame */}
           <div className="relative w-full aspect-video bg-slate-950 rounded-xl overflow-hidden border border-slate-800 shadow-inner">
-            <iframe
-              src={sample.embedUrl}
-              title={sample.title}
-              className="w-full h-full border-0"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowFullScreen
-            />
+            {sample.embedUrl ? (
+              <iframe
+                src={sample.embedUrl}
+                title={sample.title}
+                className="w-full h-full border-0"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+              />
+            ) : (
+              <div className="relative w-full h-full">
+                {sample.thumbnail && (
+                  <img
+                    src={sample.thumbnail}
+                    alt={sample.title}
+                    className="w-full h-full object-cover opacity-75"
+                  />
+                )}
+                <div className="absolute inset-0 bg-slate-950/45 flex items-center justify-center p-6 text-center">
+                  <div className="space-y-1.5">
+                    <p className="text-base sm:text-lg font-bold text-white">Preview Coming Soon</p>
+                    <p className="text-xs sm:text-sm text-slate-200">
+                      This work sample&apos;s interactive preview will be available here once added.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Description & Overview */}
